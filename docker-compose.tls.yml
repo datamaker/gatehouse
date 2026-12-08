@@ -31,6 +31,7 @@ services:
       ward:
       forager:
       census:
+      frontdesk:
     restart: unless-stopped
 
   # 제로트러스트: gatehouse 가 ward 컨테이너(/api/zt/posture)를 직접 부른다(nginx 를 거치면 SSO 벽에 걸린다).
@@ -73,3 +74,7 @@ networks:
   census:
     external: true
     name: census_default
+  # frontdesk.datasee.co.kr / chat.datasee.co.kr (deploy/frontdesk*.conf) 가 frontdesk:9800 을 proxy_pass 한다.
+  frontdesk:
+    external: true
+    name: frontdesk_default
