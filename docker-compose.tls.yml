@@ -32,6 +32,7 @@ services:
       forager:
       census:
       frontdesk:
+      nari:
     restart: unless-stopped
 
   # 제로트러스트: gatehouse 가 ward 컨테이너(/api/zt/posture)를 직접 부른다(nginx 를 거치면 SSO 벽에 걸린다).
@@ -78,3 +79,7 @@ networks:
   frontdesk:
     external: true
     name: frontdesk_default
+  # mcp.datasee.co.kr (deploy/nari-public.conf) 가 nari:9820 을 proxy_pass 한다.
+  nari:
+    external: true
+    name: nari_default
